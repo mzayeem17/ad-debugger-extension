@@ -14,3 +14,4 @@ First release.
 - 47 checks with stable codes; judgement calls are marked.
 - `ad-debugger` CLI and a small library entry point for reports from a saved snapshot.
 - Demo mode: two synthetic pages with a fake ad stack, and built-in demo data in the panel and the CLI.
+- 76 unit tests (98% line coverage on core logic) and an opt-in end-to-end run of the real extension in Chromium.
