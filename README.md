@@ -1,8 +1,10 @@
 # ad-debugger-extension
 
-**See why an ad did or did not show on any page: every GPT slot, the Prebid auction, consent status and page impact, in one side panel, with a debug report you can paste into a ticket.**
+[![CI](https://github.com/mzayeem17/ad-debugger-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/mzayeem17/ad-debugger-extension/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-teal.svg)
 
-Part of [OpenAds](https://github.com/mzayeem17), open-source tools for AdOps, yield and ad troubleshooting. It is a Chrome extension (Manifest V3) that only reads the page: it needs no credentials, makes no network requests and has no telemetry.
+**See why an ad did or did not show on any page: every GPT slot, the Prebid auction, consent status and page impact, in one side panel, with a debug report you can paste into a ticket. An open-source Chrome extension for ad ops.**
 
 <p>
   <img src="docs/panel-slots.png" alt="Slots tab: ad unit path, sizes, line item ID, creative ID, render time and key-values for each slot" width="330" />
@@ -10,6 +12,30 @@ Part of [OpenAds](https://github.com/mzayeem17), open-source tools for AdOps, yi
 </p>
 
 The screenshots show the built-in demo page. Every name, ID and price on it is fictional.
+
+Part of **OpenAds by Zayeem**, open-source tools for ad ops, yield and ad troubleshooting: [OpenAds GAM](https://github.com/mzayeem17/openads-gam) · [OpenAds SpringServe](https://github.com/mzayeem17/openads-springserve) · [OpenAds Buy Side](https://github.com/mzayeem17/openads-buyside) · [vast-inspector](https://github.com/mzayeem17/vast-inspector) · [adstxt-manager](https://github.com/mzayeem17/adstxt-manager) · [schain-validator](https://github.com/mzayeem17/schain-validator) · [ad-debugger-extension](https://github.com/mzayeem17/ad-debugger-extension) · [inapp-ad-debugger](https://github.com/mzayeem17/inapp-ad-debugger) · [creative-safety-scanner](https://github.com/mzayeem17/creative-safety-scanner)
+
+> v0.1.0 · Manifest V3 · Only reads the page: no credentials, no network requests, no telemetry
+
+## Why this exists
+
+"The ad is not showing" is the most common ticket in ad ops, and answering it means opening the browser console, typing commands from memory, reading raw objects and copying the results into a ticket by hand. The Google and Prebid consoles each show part of the picture, and neither shows consent or what the ads cost the page.
+
+This extension puts it in one panel. Open it on any page and it lists every slot with what filled it, replays the Prebid auction with who bid, who timed out and why the winner won, shows the consent status, and writes a report you can paste straight into a ticket.
+
+## What it answers
+
+- **"Why is this slot empty?"** The slot's ad unit path, sizes and targeting, whether it was requested and rendered, and the line item and creative that served.
+- **"Who won the auction, and why?"** Each bidder's bid, CPM and response time, timeouts, and the winner.
+- **"Is consent blocking ads?"** The consent status the page is sending.
+- **"Are ads slowing the page?"** The impact of ads on the page.
+- **"What do I put in the ticket?"** A debug report ready to paste.
+
+## Who it is for
+
+- **Ad ops and support teams** answering "why is this ad not showing".
+- **Publisher developers** setting up Google Publisher Tag and Prebid.
+- **Sales engineers and account managers** checking a partner's page.
 
 ## Quick start (60 seconds, no credentials)
 
@@ -135,8 +161,6 @@ npm run e2e            # opt-in: the real extension in Playwright's Chromium (np
 npm run package        # zips dist/extension
 ```
 
-[research-notes.md](research-notes.md) lists the APIs and spec versions this is built against. [PLAN.md](PLAN.md) maps features to the code.
-
 ## Limitations
 
 - **Chrome only**, version 120 or newer. Other Chromium browsers that have the side panel API may work but are not tested. There is no Firefox or Safari build, and no bookmarklet (many sites block bookmarklets with their content security policy).
@@ -149,6 +173,10 @@ npm run package        # zips dist/extension
 - **A tab in the background records no layout shifts**, because the browser does not paint it.
 - **Opened after page load,** the panel knows what Prebid still holds in `getEvents()` and what the browser buffered. Use Record from page load for a complete picture.
 - **The fix lines are starting points**, not a diagnosis of your ad server setup. The panel cannot see line item priorities or targeting.
+
+## Feedback
+
+If a page is read wrongly or something you need is missing, please [open an issue](https://github.com/mzayeem17/ad-debugger-extension/issues). A star helps other ad ops teams find the project.
 
 ## License
 
