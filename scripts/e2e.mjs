@@ -4,8 +4,8 @@
 //   npx playwright install chromium   (once)
 //   npm run e2e
 //
-// Automation cannot click a toolbar icon, which is what grants activeTab. So this run uses a copy of the
-// extension with a host permission for 127.0.0.1 only. That copy lives in dist/e2e-extension and is never
+// Playwright cannot click a toolbar icon, which is what grants activeTab (scripts/toolbar-e2e.mjs checks that
+// click with Puppeteer). So this run uses a copy of the extension with a host permission for 127.0.0.1 only. That copy lives in dist/e2e-extension and is never
 // packaged; the shipped manifest asks for activeTab, scripting and sidePanel and nothing else.
 import assert from "node:assert/strict";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";

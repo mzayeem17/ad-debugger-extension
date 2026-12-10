@@ -29,6 +29,19 @@ jobs:
       - run: node dist/cli.js demo healthy
       - run: node dist/cli.js demo broken --json > /dev/null || test $? -eq 1
 
+  toolbar:
+    # The real toolbar click on the extension as shipped: the side panel opens and reads the demo page.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx puppeteer browsers install chrome
+      - run: npm run e2e:toolbar
+
   secrets:
     runs-on: ubuntu-latest
     permissions:

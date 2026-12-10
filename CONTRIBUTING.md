@@ -17,6 +17,8 @@ npm run demo       # demo pages on http://localhost:4173
 
 `npm run e2e` loads the built extension in Playwright's Chromium and drives the real panel against the demo page. It is opt-in: run `npx playwright install chromium` once. CI does not run it.
 
+`npm run e2e:toolbar` clicks the real toolbar icon (through Puppeteer) on the extension exactly as shipped, with no host permissions, and checks that the side panel opens and reads the demo page. CI runs it.
+
 ## Rules
 
 1. **No real data.** Never commit a debug report, snapshot or screenshot from a real site, or the names, ad unit paths, line item IDs, bidder names or domains of real clients, publishers or partners. Use the synthetic scenarios in `src/core/demo.ts` with fictional names ("Acme News", "Northwind Sports") on `*.example` hosts.
