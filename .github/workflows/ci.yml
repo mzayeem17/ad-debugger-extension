@@ -40,6 +40,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx puppeteer browsers install chrome
+      # Ubuntu 24.04 blocks the unprivileged user namespaces Chrome's sandbox needs (Puppeteer's documented fix).
+      - run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
       - run: npm run e2e:toolbar
 
   secrets:
