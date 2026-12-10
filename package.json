@@ -21,6 +21,7 @@
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "e2e": "npm run build && node scripts/e2e.mjs",
+    "e2e:toolbar": "npm run build && node scripts/toolbar-e2e.mjs",
     "demo": "node scripts/serve-demo.mjs",
     "package": "npm run build && node scripts/package.mjs"
   },
@@ -34,6 +35,7 @@
     "happy-dom": "21.0.4",
     "playwright": "1.65.2",
     "prettier": "3.10.2",
+    "puppeteer": "26.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
     "vitest": "5.1.2"
