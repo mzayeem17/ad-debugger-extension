@@ -181,4 +181,4 @@ If a page is read wrongly or something you need is missing, please [open an issu
 
 ## License
 
-MIT © Mohttashim Zayeem Chekan. OpenAds by Zayeem.
+MIT. OpenAds by Zayeem.
